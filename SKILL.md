@@ -55,9 +55,9 @@ tg-proxy do chat-download '{"chat":"@<default-bot>","message_ids":[14362,14363],
 ```
 
 ### HITL rule (CRITICAL)
-`raw` + all ✅ above MUST run in a **tmux ops pane** (any idle pane — `tmux display-message -p -t <pane> '#{pane_current_command}'` first, never send into a busy one). Pattern (updated 2026-08-27 — the old "poll with sleep"/"capture-pane" guidance below was STALE and directly contradicts `k-tmux`'s armed-notify discipline, fixed here):
-1. `tmux send-keys -t <session>:<win>.<pane> "TMUX_TIMEOUT=<secs> TMUX_LINES=<n> tg-proxy do <action> '<payload>'" Enter` — armed automatically by `tmux-notify.js`.
-2. **NEVER `sleep`/poll manually, NEVER `capture-pane` yourself** — wait for the automatic `<tmux-notify>` (or continue other parallel work; you'll be notified either way). Set `TMUX_TIMEOUT` generously (e.g. 300s) for HITL approval prompts — the approval click itself takes real human time.
+`raw` + all ✅ above MUST run in a **tmux ops pane** (pick an idle pane via `tmux_list` first, never write into a busy operator pane). Pattern:
+1. `tmux_send({ target: "<idle_pane>", command: "tg-proxy do <action> '<payload>'", timeout_s: 300, lines: 30 })` — armed automatically by `opencode-tmux`.
+2. **NEVER `sleep`/poll manually, NEVER `tmux_read` in a loop** — wait for the automatic `<tmux-notify>` (or continue other parallel work; you'll be notified either way). Set `timeout_s` generously (e.g. 300s) for HITL approval prompts — the approval click itself takes real human time.
 3. **Use `raw` ONLY if no dedicated `do` command exists.**
 
 ### `bot-info` extras
