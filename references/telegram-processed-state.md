@@ -1,1 +1,0 @@
-$HOME/<private-store>/k-tg/telegram-processed-state.md

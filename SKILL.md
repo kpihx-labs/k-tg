@@ -61,7 +61,7 @@ tg-proxy do chat-download '{"chat":"@<default-bot>","message_ids":[14362,14363],
 3. **Use `raw` ONLY if no dedicated `do` command exists.**
 
 ### `bot-info` extras
-Returns `about` + `description` (since v4.0.0) via `GetBotInfoRequest(lang_code="")`. If descriptions seem empty: check lang_code mismatch (BotAPI sets fallback, not "en").
+Returns `about` + `description` via `GetBotInfoRequest(lang_code="")`. If descriptions seem empty: check lang_code mismatch (BotAPI sets fallback, not "en").
 
 ### 🔴 New bot setup checklist (GRAVÉ — KπX directive 2026-08-27, never skip)
 
@@ -143,8 +143,6 @@ chmod 600 ~/.config/tg-proxy/.env ~/.config/tg-proxy/user.session
 
 | File | Role |
 |------|------|
-| `references/telegram-processed-state.md` | Last triaged message IDs per chat |
-| `references/log.md` | Operation log |
 | `references/insights.md` | Durable patterns |
 
 
