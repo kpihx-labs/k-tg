@@ -14,6 +14,8 @@ allowed-tools: "Bash(*), Read(*), Glob(*), *"
 > **Project:** `$HOME/<workspace>/Proxies/tg-proxy/` · **Repos:** GitHub + GitLab (tg-proxy)
 > **Related:** `k-tmux` (HITL shared gate) · `k-clis` (CLI registry)
 
+> 🔴 **Directive permanente (KπX, 2026-12-02) — self-verification:** ne jamais demander à KπX d'aller vérifier lui-même une notification. L'agent vérifie **lui-même** via `tg-proxy do chat-read` sur le bot concerné (`@<ubuntu-bot>`, `@<docker-host-bot>`, `@<sentinel-bot>`…), puis rapporte le résultat. Utiliser le proxy fait partie de la tâche ; le demander à KπX est une défaillance.
+
 ## Identity
 
 `tg-proxy` is a single Python CLI with two namespaces:
