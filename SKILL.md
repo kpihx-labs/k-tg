@@ -141,5 +141,6 @@ chmod 600 ~/.config/tg-proxy/.env ~/.config/tg-proxy/user.session
 | File | Role |
 |------|------|
 | `references/insights.md` | Durable patterns |
+| `references/telegram-audit-2026-12-19.md` | Telegram bot inventory audit (2026-12-19) |
 
 
