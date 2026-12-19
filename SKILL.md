@@ -105,7 +105,7 @@ Ask `tg-proxy do bot-list` for live data. Quick reference:
 | @<default-bot> | KπX | <id> | 1 | ❌ |
 | @<labs-bot> | <labs-folder> | <id> | 1 | ❌ |
 | ~~@<retired-bot>~~ | ~~OpenClaw~~ **SUPPRIMÉ 2026-10-03** (bot-delete BotFather) | <id> | 159 | ❌ |
-| @<phone-bot> | Phone | <id> | 1 | ❌ |
+| @<android-bot> | Android | <id> | 1 | ❌ |
 | @<linkedin-bot> | LinkedIn | <id> | 1 | ❌ |
 | @<mail-bot> | Mail | <id> | 1 | ❌ |
 | @<sentinel-bot> | PVE | <id> | 6 | ❌ |
