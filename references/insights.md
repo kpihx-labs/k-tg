@@ -4,9 +4,9 @@
 
 ## Capture bots
 
-- **Default bot (unspecified send):** when KπX says *send/envoi/forward to the bot* without naming one → **`@<default-bot>`** (display **KπX**, alias `general`). **Issues** only when explicitly named.
-- **Display names (Telegram):** **General** and **Issues** — `@<default-bot>` / `@<issues-bot>` are unchanged unless Bot Support renames handles.
-- **Vault:** store API tokens as **`TELEGRAM_GENERAL_TOKEN`** and **`TELEGRAM_ISSUES_TOKEN`** → `tg` aliases **`general`** and **`issues`** (auto-discovered).
+- **Default bot (unspecified send):** when KπX says *send/envoi/forward to the bot* without naming one → **`@<default-bot>`** (display **Default**, alias `general`). It replaces the retired `@<default-bot>` and `@<labs-bot>`.
+- **Display names (Telegram):** canonical set since 2026-12-19 — **Default, Android, Medias, PVE, PVE Debian, Fluid, Ubuntu, OpenCode, Hermes Ubuntu**. All use `k_*_bot` handles; `<operator>_*` is only a fallback if a `k_*` handle is already taken.
+- **Vault:** store API tokens as **`TELEGRAM_DEFAULT_TOKEN`**, **`TELEGRAM_ANDROID_TOKEN`**, **`TELEGRAM_MEDIAS_TOKEN`**, **`TELEGRAM_PVE_TOKEN`**, **`TELEGRAM_PVE_DEBIAN_TOKEN`**, **`TELEGRAM_FLUID_TOKEN`** (legacy `TELEGRAM_DOCKERHOST_TOKEN` still read by Docker Host scripts, now mapped to the Default bot).
 - **First DM:** use `@username` with `tg user send` (numeric bot id may not resolve until entity cache warms).
 - **Token display:** BotFather messages may be **truncated** in `tg user read` output — use BotFather **`/token`** or the Telegram client to copy the **full** secret into Vaultwarden.
 
@@ -14,13 +14,13 @@
 
 - **`tg send` (SENSY / bot→user pushes) in Agent shells:** run `set -a; source "$HOME/.agents/skills/k-ubuntu/scripts/backup_restore/.env"; set +a; tg send --bot ubuntu --plain "…"` so **tokens** `CHAT_ID` come from the Phoenix backup notifier config.
 - **`tg bots`** only lists bots with **`TELEGRAM_*_TOKEN`** present in the **current** environment; ensure tokens are loaded (via `.kshrc` or env source) so all aliases appear.
-- Homelab MCP bridges use **`@<tick-bot>`**, **`@<whats-bot>`**, **`@<linkedin-bot>`**, **`@<mail-bot>`** (see **`## Bot inventory`** in `SKILL.md`).
+- Homelab MCP bridge bots **`@<tick-bot>`**, **`@<whats-bot>`**, **`@<linkedin-bot>`**, **`@<mail-bot>`** were retired on 2026-12-19; their notification role is now covered by **`@<default-bot>`** (see **`## Bot inventory`** in `SKILL.md`).
 - **OpenClaw Telegram** (2026-05-27): dedicated bot **`@<retired-bot>`** (id **<id>**). Gateway token = **`TELEGRAM_BOT_TOKEN`** in `$HOME/.config/openclaw/gateway.env`. Use **`dmPolicy: allowlist`** + **`allowFrom: [<id>]`** — no pairing. Place the bot in the Telegram **folder** **<labs-folder>** (filter id **11**) and **pin** the DM (not a new Telegram group). **`@<ubuntu-bot>`** = infra-only (`bot.py`).
 - **Openclaw Ubuntu** was retired — remove **`TELEGRAM_OPENCLAW_UBUNTU_TOKEN`** from any secret shell if it is still exported.
 
 ## Media
 
-- **`tg user read`** surfaces media as `[Type]` placeholders — for PDF/photo **ingestion**, use **`tg user download @<default-bot> <msg_id> -o $HOME/.cache/k-tg/<run-id>/`** (works without bot token in env; avoid bare `$TMPDIR` paths — can be empty → `PermissionError`). Bot API path: **`tg updates --download-media`** when `TELEGRAM_GENERAL_TOKEN` is loaded.
+- **`tg user read`** surfaces media as `[Type]` placeholders — for PDF/photo **ingestion**, use **`tg-proxy do chat-download '{"chat":"@<default-bot>","message_ids":[<id>],"out":"/tmp/tg-downloads"}'`** (works without bot token in env). Bot API path: **`tg-proxy do updates '{"bot":"@<default-bot>"}'`** when the Default bot token is loaded.
 
 ## Lebara eSIM (2026-05-25)
 

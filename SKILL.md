@@ -14,7 +14,7 @@ allowed-tools: "Bash(*), Read(*), Glob(*), *"
 > **Project:** `$HOME/<workspace>/Proxies/tg-proxy/` · **Repos:** GitHub + GitLab (tg-proxy)
 > **Related:** `k-tmux` (HITL shared gate) · `k-clis` (CLI registry)
 
-> 🔴 **Directive permanente (KπX, 2026-12-02) — self-verification:** ne jamais demander à KπX d'aller vérifier lui-même une notification. L'agent vérifie **lui-même** via `tg-proxy do chat-read` sur le bot concerné (`@<ubuntu-bot>`, `@<docker-host-bot>`, `@<sentinel-bot>`…), puis rapporte le résultat. Utiliser le proxy fait partie de la tâche ; le demander à KπX est une défaillance.
+> 🔴 **Directive permanente (KπX, 2026-12-02) — self-verification:** ne jamais demander à KπX d'aller vérifier lui-même une notification. L'agent vérifie **lui-même** via `tg-proxy do chat-read` sur le bot concerné (`@<ubuntu-bot>`, `@<pve-bot>`, `@<pve-debian-bot>`…), puis rapporte le résultat. Utiliser le proxy fait partie de la tâche ; le demander à KπX est une défaillance.
 
 ## Identity
 
@@ -96,21 +96,14 @@ Ask `tg-proxy do bot-list` for live data. Quick reference:
 
 | @username | Display | ID | Ver | Webhook |
 |-----------|---------|----|:---:|:-------:|
-| @<docker-host-bot> | Dockerhost | <id> | 1 | ❌ |
-| @<n8n-bot> | N8N | <id> | 1 | ❌ |
+| @<default-bot> | Default | <id> | 2 | ❌ |
+| @<medias-bot> | Medias | <id> | 2 | ❌ |
+| @<pve-bot> | PVE | <id> | 2 | ❌ |
 | @<opencode-bot> | OpenCode | <id> | 1 | ❌ |
-| @<hermes-bot> | Hermes Ubuntu | <id> | 1 | ❌ |
-| @<ubuntu-bot> | Ubuntu | <id> | 53 | ❌ |
-| @<flow-bot> | Flow | <id> | 1 | ❌ |
-| @<default-bot> | KπX | <id> | 1 | ❌ |
-| @<labs-bot> | <labs-folder> | <id> | 1 | ❌ |
-| ~~@<retired-bot>~~ | ~~OpenClaw~~ **SUPPRIMÉ 2026-10-03** (bot-delete BotFather) | <id> | 159 | ❌ |
-| @<android-bot> | Android | <id> | 1 | ❌ |
-| @<linkedin-bot> | LinkedIn | <id> | 1 | ❌ |
-| @<mail-bot> | Mail | <id> | 1 | ❌ |
-| @<sentinel-bot> | PVE | <id> | 6 | ❌ |
-| @<tick-bot> | Ticktick | <id> | 1 | ❌ |
-| @<whats-bot> | Whatsapp | <id> | 1 | ❌ |
+| @<hermes-bot> | Hermes Ubuntu | <id> | 3 | ❌ |
+| @<ubuntu-bot> | Ubuntu | <id> | 55 | ❌ |
+| ~~@<retired-bot>~~ | ~~OpenClaw~~ **SUPPRIMÉ 2026-10-03** | <id> | 159 | ❌ |
+| ~~@<whats-bot>~~ / ~~@<tick-bot>~~ / ~~@<mail-bot>~~ / ~~@<linkedin-bot>~~ / ~~@<flow-bot>~~ / ~~@<default-bot>~~ / ~~@<labs-bot>~~ / ~~@<android-bot>~~ / ~~@<n8n-bot>~~ / ~~@<docker-host-bot>~~ / ~~@<sentinel-bot>~~ | **SUPPRIMÉS 2026-12-19** via `bot-delete` (HITL) | — | — | — |
 
 13 of 14 have about+description set (2026-07-26) — `@<opencode-bot>` created 2026-08-27 via `tg-proxy do bot-create` (verified clean via `chat-read` on BotFather, group-join+inline disabled by the automated flow), about/description not yet set (optional polish, skipped to stay token-efficient — former consumer: `opencode-notify` plugin — ARCHIVED 2026-11-18, no longer wired; see `k-opencode/SKILL.md`). All tokens in `~/.config/tg-proxy/.env` (this one under `K_OPENCODE_BOT_TOKEN`) — the `.agents` kernel's own copy for the notification plugin lives separately in `~/.agents/.env` as `TELEGRAM_OPENCODE_TOKEN` (KπX adds it manually, secrets zero-touch). All webhooks empty (polling mode). Default capture bot: `@<default-bot>` (ID <id>).
 
