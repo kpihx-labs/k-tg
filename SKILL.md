@@ -80,7 +80,7 @@ Creating a bot via `bot-create` is NOT a finished setup. Every new bot MUST also
 
 ---
 
-## Bot Inventory (14 bots, all in `<labs-folder>` folder)
+## Bot Inventory (6 bots, all in `<labs-folder>` folder)
 
 > **2026-10-03 — `@<hermes-bot>` (ID <id>) CRÉÉ.** Display "Hermes Ubuntu", consumer = the Hermes Agent gateway (`TELEGRAM_BOT_TOKEN` in `~/.hermes/.env`, provider NVIDIA NIM via `k-hermes`). Created with `tg-proxy do bot-create '{"bots":[{"name":"Hermes Ubuntu","username":"<hermes-bot>"}]}'` — group-join and inline mode auto-disabled by the flow. Token pulled with `bot-token` → `K_HERMES_UBUNTU_BOT_TOKEN` in `~/.config/tg-proxy/.env`. Icon = `@<opencode-bot>`'s, set through the 3-step `/setuserpic` (raw bf → `chat-send` @handle → `chat-send-file`), verified `Success! Profile photo updated.` (msg 15861), `bot-info` confirms `photo: true`.
 >
