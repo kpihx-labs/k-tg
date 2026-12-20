@@ -99,6 +99,8 @@ Ask `tg-proxy do bot-list` for live data. Quick reference:
 | @<default-bot> | Default | <id> | 2 | ❌ |
 | @<medias-bot> | Medias | <id> | 2 | ❌ |
 | @<pve-bot> | PVE | <id> | 2 | ❌ |
+| @<pve-debian-bot> | PVE Debian | <id> | 2 | ❌ |
+| @<android-bot> | Android | <id> | 2 | ❌ |
 | @<opencode-bot> | OpenCode | <id> | 1 | ❌ |
 | @<hermes-bot> | Hermes Ubuntu | <id> | 3 | ❌ |
 | @<ubuntu-bot> | Ubuntu | <id> | 55 | ❌ |
@@ -107,7 +109,7 @@ Ask `tg-proxy do bot-list` for live data. Quick reference:
 
 > **2026-12-19 — inventory rebuilt.** Eleven legacy bots deleted via `bot-delete` (HITL): Docker Host, N8N, Flow, Android (`<android-bot>`), KπX capture, <labs-folder>, LinkedIn, Mail, Sentinel (`<sentinel-bot>`), Ticktick, WhatsApp. Three replacements created via `bot-create`: `@<medias-bot>` (<id>, Medias), `@<pve-bot>` (<id>, display **PVE** — corrected from `Pve` via Bot API `setMyName`), `@<default-bot>` (<id>, Default). All three have a profile photo, a description, empty webhooks and group-join + inline disabled by `bot-create`.
 >
-> ⚠️ **BotFather creation quota hit 2026-12-19:** after three creations `/newbot` returned `too many attempts. Please try again in 54144 seconds` (~15 h). `@<android-bot>`, `@<pve-debian-bot>` and `@<fluid-bot>` are verified username-available but NOT created; the `<operator>_*` fallback does not apply (quota, not name collision). Retry scheduled. Legacy note below is historical: `@<opencode-bot>` created 2026-08-27 via `tg-proxy do bot-create` (verified clean via `chat-read` on BotFather, group-join+inline disabled by the automated flow), about/description not yet set (optional polish, skipped to stay token-efficient — former consumer: `opencode-notify` plugin — ARCHIVED 2026-11-18, no longer wired; see `k-opencode/SKILL.md`). All tokens in `~/.config/tg-proxy/.env` (this one under `K_OPENCODE_BOT_TOKEN`) — the `.agents` kernel's own copy for the notification plugin lives separately in `~/.agents/.env` as `TELEGRAM_OPENCODE_TOKEN` (KπX adds it manually, secrets zero-touch). All webhooks empty (polling mode). Default bot: `@<default-bot>` (ID <id>).
+> ⚠️ **BotFather creation quota 2026-12-19 → 20/12:** after three creations `/newbot` returned `too many attempts. Please try again in 54144 seconds` (~15 h). On 20/12 the retry resumed: `@<android-bot>` was reported **already taken by a third party**, so the authorised fallback `@<android-bot>` (<id>, Android) was created instead; `@<pve-debian-bot>` (<id>, PVE Debian) was created with its preferred `k_*` name. `@<fluid-bot>` hit a short 207 s rate limit and its creation is scheduled at 12:10Z. Legacy note below is historical: `@<opencode-bot>` created 2026-08-27 via `tg-proxy do bot-create` (verified clean via `chat-read` on BotFather, group-join+inline disabled by the automated flow), about/description not yet set (optional polish, skipped to stay token-efficient — former consumer: `opencode-notify` plugin — ARCHIVED 2026-11-18, no longer wired; see `k-opencode/SKILL.md`). All tokens in `~/.config/tg-proxy/.env` (this one under `K_OPENCODE_BOT_TOKEN`) — the `.agents` kernel's own copy for the notification plugin lives separately in `~/.agents/.env` as `TELEGRAM_OPENCODE_TOKEN` (KπX adds it manually, secrets zero-touch). All webhooks empty (polling mode). Default bot: `@<default-bot>` (ID <id>).
 
 ### Channels & BotFather
 BotFather ID: **<id>**. Channels: public news and interest channels (names omitted).
