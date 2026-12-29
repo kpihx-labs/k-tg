@@ -6,7 +6,7 @@
 
 - **Default bot (unspecified send):** when KπX says *send/envoi/forward to the bot* without naming one → **`@<default-bot>`** (display **Default**, alias `general`). It replaces the retired `@<default-bot>` and `@<labs-bot>`.
 - **Display names (Telegram):** canonical set since 2026-12-19 — **Default, Android, Medias, PVE, PVE Debian, Fluid, Ubuntu, OpenCode, Hermes Ubuntu**. All use `k_*_bot` handles; `<operator>_*` is only a fallback if a `k_*` handle is already taken.
-- **Vault:** store API tokens as **`TELEGRAM_DEFAULT_TOKEN`**, **`TELEGRAM_ANDROID_TOKEN`**, **`TELEGRAM_MEDIAS_TOKEN`**, **`TELEGRAM_PVE_TOKEN`**, **`TELEGRAM_PVE_DEBIAN_TOKEN`**, **`TELEGRAM_FLUID_TOKEN`** (legacy `TELEGRAM_DOCKERHOST_TOKEN` still read by Docker Host scripts, now mapped to the Default bot).
+- **Vault:** store API tokens as **`TELEGRAM_DEFAULT_TOKEN`**, **`TELEGRAM_ANDROID_TOKEN`**, **`TELEGRAM_MEDIAS_TOKEN`**, **`TELEGRAM_PVE_TOKEN`**, **`TELEGRAM_PVE_DEBIAN_TOKEN`**, **`TELEGRAM_FLUID_TOKEN`** (legacy `TELEGRAM_DOCKERHOST_TOKEN` was read by the retired CT 100 Docker Host scripts and mapped to the Default bot; now only a compatibility fallback in `libs/notif/notifier.sh`).
 - **First DM:** use `@username` with `tg user send` (numeric bot id may not resolve until entity cache warms).
 - **Token display:** BotFather messages may be **truncated** in `tg user read` output — use BotFather **`/token`** or the Telegram client to copy the **full** secret into Vaultwarden.
 
